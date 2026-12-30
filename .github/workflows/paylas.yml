@@ -1,0 +1,20 @@
+name: Instagram paylas
+on:
+  schedule: # UTC; Turkiye = +3 (07, 10, 13, 16, 20, 23)
+    - cron: "3,18,33 4,7,10,13,17,20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 paylas.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          AKTIF: ${{ vars.IG_AKTIF }}
