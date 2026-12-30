@@ -31,7 +31,7 @@ def govde(b):
 def main():
     if not os.environ.get("YT_REFRESH"): print("YouTube izni yok, kurulum bekleniyor"); return
     liste = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "liste.json"), encoding="utf-8")); h = bas(); var = kanaldakiler(h)
-    eksik = [b for b in liste if b["no"] not in var]; print("kanalda:", sorted(var), "| eksik:", [b["no"] for b in eksik])
+    eksik = [b for b in liste if b["no"] >= 9 and b["no"] not in var]  # 1-8 elle yonetiliyor; print("kanalda:", sorted(var), "| eksik:", [b["no"] for b in eksik])
     for b in eksik:
         g = govde(b); d = istek(b["video"]).read()
         try:
